@@ -1,0 +1,12 @@
+{
+  "name": "Contact Book",
+  "topics": ["dictionaries", "loops", "conditionals"],
+  "prompt": "Read Q commands and maintain a dictionary mapping positive integer contact IDs to 10-digit phone strings. Support ADD, VIEW, SEARCH, UPDATE, and DELETE exactly as specified. Duplicate ADD preserves the original value and responds EXISTS. VIEW sorts contacts by ascending ID. Print only the required response lines.",
+  "test_cases": [
+    {"name": "submission example", "input_data": "8\nADD 101 9876543210\nADD 205 9123456780\nVIEW\nSEARCH 101\nUPDATE 101 9000000000\nSEARCH 101\nDELETE 205\nVIEW\n", "expected_output": "ADDED\nADDED\nCONTACTS: 2\n101 9876543210\n205 9123456780\nFOUND: 9876543210\nUPDATED\nFOUND: 9000000000\nDELETED\nCONTACTS: 1\n101 9000000000"},
+    {"name": "duplicate add preserves existing number", "input_data": "4\nADD 8 0123456789\nADD 8 9999999999\nSEARCH 8\nVIEW\n", "expected_output": "ADDED\nEXISTS\nFOUND: 0123456789\nCONTACTS: 1\n8 0123456789"},
+    {"name": "missing search update and delete", "input_data": "3\nSEARCH 5\nUPDATE 5 1234567890\nDELETE 5\n", "expected_output": "NOT FOUND\nNOT FOUND\nNOT FOUND"},
+    {"name": "empty view", "input_data": "1\nVIEW\n", "expected_output": "CONTACTS: 0"},
+    {"name": "view sorted by numeric id", "input_data": "4\nADD 30 1111111111\nADD 2 2222222222\nADD 11 3333333333\nVIEW\n", "expected_output": "ADDED\nADDED\nADDED\nCONTACTS: 3\n2 2222222222\n11 3333333333\n30 1111111111"}
+  ]
+}

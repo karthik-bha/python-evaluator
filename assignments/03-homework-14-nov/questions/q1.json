@@ -1,0 +1,11 @@
+{
+  "name": "Simple Expense Summary",
+  "topics": ["lists", "loops", "basic calculations"],
+  "prompt": "Read N followed by N non-negative integer expense amounts. Store the amounts in a list and use loops (do not use sum() or max() for the main calculations) to calculate the total, average, and highest expense. Print exactly: TOTAL: <total>, AVERAGE: <average to 2 decimal places>, HIGHEST: <highest>.",
+  "test_cases": [
+    {"name": "submission example", "input_data": "4\n120\n250\n80\n150\n", "expected_output": "TOTAL: 600\nAVERAGE: 150.00\nHIGHEST: 250"},
+    {"name": "single zero expense", "input_data": "1\n0\n", "expected_output": "TOTAL: 0\nAVERAGE: 0.00\nHIGHEST: 0"},
+    {"name": "equal expenses", "input_data": "3\n7\n7\n7\n", "expected_output": "TOTAL: 21\nAVERAGE: 7.00\nHIGHEST: 7"},
+    {"name": "average with fractional part", "input_data": "3\n1\n2\n2\n", "expected_output": "TOTAL: 5\nAVERAGE: 1.67\nHIGHEST: 2"}
+  ]
+}
